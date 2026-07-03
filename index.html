@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ressursbanken — Mangfoldskompasset</title>
+  <meta name="description" content="Intern arbeidsoversikt over ressurser som vurderes for Ressursbanken på Mangfoldskompasset-portalen.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <p class="eyebrow">Intern arbeidsversjon · Ressursbanken</p>
+      <h1>Mangfoldskompasset</h1>
+      <p class="intro">
+        Oversikt over ressurser som vurderes for Ressursbanken på portalen.
+        Hvert kort viser utgiver, type, sektor, relevansvurdering og status mot
+        utvalgskriteriene — som grunnlag for utvelgelse og prioritering i direktoratssamarbeidet.
+      </p>
+      <details class="kriterier">
+        <summary>Utvalgskriterier for portalen</summary>
+        <ol>
+          <li>Ressursen er publisert av statlige aktører i Norge.</li>
+          <li>Ressursen er publisert i løpet av de siste 10 årene. Unntak kan vurderes.</li>
+          <li>Unntak fra punkt 1: Om en ressurs etter en konkret vurdering av fagdirektoratene
+              følger normer for kunnskapsproduksjon i det offentlige <em>og</em> omhandler et
+              spesifikt tema som ikke er dekket av de offentlige ressursene.</li>
+        </ol>
+      </details>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="controls" aria-label="Filtrering">
+      <div class="search-row">
+        <input type="search" id="search" placeholder="Søk i tittel, utgiver, kommentar …" aria-label="Søk">
+        <button id="filter-open" class="filter-btn" type="button" aria-haspopup="dialog">
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M1.5 3.5h13v1h-13v-1zm2 4h9v1h-9v-1zm2 4h5v1h-5v-1z"/></svg>
+          Filtre
+          <span id="filter-badge" class="filter-badge" hidden aria-hidden="true">0</span>
+        </button>
+        <button id="reset" class="reset-btn" type="button">Nullstill filtre</button>
+      </div>
+      <p class="count" id="count" role="status"></p>
+    </section>
+
+    <dialog id="filter-modal" class="filter-modal" aria-labelledby="filter-modal-title">
+      <div class="filter-modal-panel">
+        <header class="filter-modal-header">
+          <h2 id="filter-modal-title">Filtre</h2>
+          <button id="filter-close" class="filter-modal-close" type="button" aria-label="Lukk">
+            <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M5 5l10 10M15 5L5 15"/></svg>
+          </button>
+        </header>
+        <div class="filter-modal-body">
+          <nav id="filter-nav" class="filter-nav" aria-label="Filterkategorier"></nav>
+          <div id="filter-content" class="filter-content"></div>
+        </div>
+        <footer class="filter-modal-footer">
+          <button id="filter-clear" class="filter-clear-btn" type="button">Nullstill</button>
+          <div class="filter-modal-actions">
+            <button id="filter-cancel" class="filter-cancel-btn" type="button">Avbryt</button>
+            <button id="filter-apply" class="filter-apply-btn" type="button">Bruk (0) resultater</button>
+          </div>
+        </footer>
+      </div>
+    </dialog>
+
+    <section id="cards" class="cards" aria-label="Ressurser"></section>
+    <p id="empty" class="empty" hidden>Ingen ressurser matcher filtrene.</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      Ressursbanken · Mangfoldskompasset · Data redigeres manuelt i <code>data/ressurser.json</code>
+      · Kilde: «Oversikt over relevante ressurser», oppdatert 30.01.2026
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
